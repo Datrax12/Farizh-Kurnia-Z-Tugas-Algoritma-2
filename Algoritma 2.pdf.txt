@@ -1,0 +1,60 @@
+Tugas struktur Algoritma 2
+	1.	Fungsi membaca file dan menghitung jumlah baris
+
+def hitung_baris(nama_file):
+    file = open(nama_file, "r")
+    jumlah = 0
+
+    for baris in file:
+        jumlah += 1
+
+    file.close()
+    return jumlah
+
+# contoh penggunaan
+print("Jumlah baris:", hitung_baris("data.txt"))
+===============
+	2.	Fungsi menulis daftar nama ke file dipisahkan koma
+
+
+def tulis_nama(nama_file, daftar_nama):
+    file = open(nama_file, "w")
+    isi = ",".join(daftar_nama)
+    file.write(isi)
+    file.close()
+
+# contoh penggunaan
+nama = ["Andi", "Budi", "Siti", "Rina"]
+tulis_nama("nama.txt", nama)
+
+===============
+	3.	Program menambahkan catatan baru dan menampilkan semua catatan 
+
+def tambah_catatan(nama_file, catatan):
+    file = open(nama_file, "a")
+    file.write(catatan + "\n")
+    file.close()
+
+def tampilkan_catatan(nama_file):
+    file = open(nama_file, "r")
+    print(file.read())
+    file.close()
+
+# contoh penggunaan
+tambah_catatan("catatan.txt", "Belajar Python")
+tampilkan_catatan("catatan.txt")
+
+===============
+	4.	Fungsi mencari data berdasarkan nama
+
+def cari_nama(nama_file, nama_dicari):
+    file = open(nama_file, "r")
+
+    for baris in file:
+        if nama_dicari.lower() in baris.lower():
+            print("Data ditemukan:", baris)
+
+    file.close()
+
+# contoh penggunaan
+cari_nama("nama.txt", "Budi")
